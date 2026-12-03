@@ -7,14 +7,17 @@ export type { UiLocale } from './locales';
 
 export type MessageKey = keyof typeof enMessages;
 
-function formatFallback(message: string, substitutions: string | string[] | undefined): string {
-  if (substitutions === undefined) return message;
+function formatFallback(key: MessageKey, substitutions: string | string[] | undefined): string {
+  const entry = enMessages[key];
+  if (substitutions === undefined) return entry.message;
 
   const values = Array.isArray(substitutions) ? substitutions : [substitutions];
-  return message.replace(
-    /\$(\d+)\$/g,
-    (match, index: string) => values[Number(index) - 1] ?? match,
-  );
+  const placeholders: Record<string, { content: string }> =
+    'placeholders' in entry ? entry.placeholders : {};
+  return entry.message.replace(/\$(\w+)\$/g, (match, token: string) => {
+    const index = placeholders[token.toLowerCase()]?.content.slice(1) ?? token;
+    return values[Number(index) - 1] ?? match;
+  });
 }
 
 export function t(key: MessageKey, substitutions?: string | string[]): string {
@@ -25,7 +28,7 @@ export function t(key: MessageKey, substitutions?: string | string[]): string {
     // Extension context can be invalidated during reload or crash teardown; fall back to bundled copy.
   }
   if (message) return message;
-  return formatFallback(enMessages[key].message, substitutions);
+  return formatFallback(key, substitutions);
 }
 
 /** Chrome copy stays in the Chrome build; Firefox builds use the Firefox key. */

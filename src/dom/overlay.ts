@@ -218,6 +218,11 @@ ${LINE_TAG} {
   font: inherit;
   line-height: 1.55;
 }
+[data-sakutto-currency] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+}
 /*
  * Older builds painted a "quick translation" badge next to Chrome drafts. Nothing renders
  * that badge any more, so there is no rule for it: translated text is never captioned.

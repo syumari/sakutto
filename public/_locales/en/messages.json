@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Plain (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Convert prices to Japanese yen"
+  },
+  "currencyModeOff": {
+    "message": "Off"
+  },
+  "currencyModeReplace": {
+    "message": "Replace original price"
+  },
+  "currencyModeAppend": {
+    "message": "Show both amounts"
+  },
+  "currencyModeHelp": {
+    "message": "When enabled, Sakutto requests reference rates from Frankfurter. Page URLs, text, and prices stay on your device."
+  },
+  "currencyEstimate": {
+    "message": "About ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Original $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Reference date $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Reading style"
   },

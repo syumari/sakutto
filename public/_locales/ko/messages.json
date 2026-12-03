@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "평서체 (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "가격을 일본 엔으로 환산"
+  },
+  "currencyModeOff": {
+    "message": "끄기"
+  },
+  "currencyModeReplace": {
+    "message": "일본 엔으로 바꾸기"
+  },
+  "currencyModeAppend": {
+    "message": "두 금액 모두 표시"
+  },
+  "currencyModeHelp": {
+    "message": "켜면 Frankfurter에서 기준 환율을 가져옵니다. 페이지 주소, 본문, 가격은 기기에 남습니다."
+  },
+  "currencyEstimate": {
+    "message": "약 ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "원래 금액 $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · 기준일 $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "읽기 스타일"
   },

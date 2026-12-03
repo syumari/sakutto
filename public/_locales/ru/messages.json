@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Простой (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Пересчитывать цены в японские иены"
+  },
+  "currencyModeOff": {
+    "message": "Выключено"
+  },
+  "currencyModeReplace": {
+    "message": "Заменять исходную цену"
+  },
+  "currencyModeAppend": {
+    "message": "Показывать обе суммы"
+  },
+  "currencyModeHelp": {
+    "message": "При включении Sakutto запрашивает справочные курсы у Frankfurter. Адрес страницы, текст и цены остаются на устройстве."
+  },
+  "currencyEstimate": {
+    "message": "Около ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Исходная цена $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Дата курса $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Стиль чтения"
   },

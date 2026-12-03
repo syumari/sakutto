@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Simples (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Converter preços para ienes japoneses"
+  },
+  "currencyModeOff": {
+    "message": "Desativado"
+  },
+  "currencyModeReplace": {
+    "message": "Substituir o preço original"
+  },
+  "currencyModeAppend": {
+    "message": "Mostrar os dois valores"
+  },
+  "currencyModeHelp": {
+    "message": "Ao ativar, o Sakutto consulta as taxas de referência da Frankfurter. O endereço, o texto e os preços da página ficam no dispositivo."
+  },
+  "currencyEstimate": {
+    "message": "Cerca de ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Original $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Data de referência $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Forma de leitura"
   },

@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "เรียบ (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "แปลงราคาเป็นเงินเยนญี่ปุ่น"
+  },
+  "currencyModeOff": {
+    "message": "ปิด"
+  },
+  "currencyModeReplace": {
+    "message": "แทนที่ราคาเดิม"
+  },
+  "currencyModeAppend": {
+    "message": "แสดงทั้งสองยอด"
+  },
+  "currencyModeHelp": {
+    "message": "เมื่อเปิดใช้งาน Sakutto จะขออัตราแลกเปลี่ยนอ้างอิงจาก Frankfurter โดย URL ข้อความ และราคายังคงอยู่ในอุปกรณ์"
+  },
+  "currencyEstimate": {
+    "message": "ประมาณ ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "ราคาเดิม $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · วันที่อ้างอิง $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "รูปแบบการอ่าน"
   },

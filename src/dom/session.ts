@@ -25,6 +25,8 @@ import {
   isModelChangedError,
 } from '@/engine/errors';
 import type { EngineKind, GlossaryEntry, TranslateOptions, TranslationChunk } from '@/engine/types';
+import type { CurrencyMode, ExchangeRates } from '@/shared/currency';
+import { paintCurrency, sourceAmounts } from './currency';
 import { glossaryKey, mergeGlossary } from '@/shared/glossary';
 import { segmentSourceText } from '@/shared/source-break-marks';
 import {
@@ -187,6 +189,7 @@ export interface SessionPreferences {
   targetExplicit: boolean;
   form: Formality;
   display: 'replace' | 'bilingual';
+  currencyMode?: CurrencyMode;
   /** Percent text size for the hover, selection, and status popups. */
   popupSize?: number;
   /** Selection popup width in em at 100% scale; `0` or missing means automatic width. */
@@ -249,7 +252,7 @@ interface Live {
   state: LiveState;
   translation: string;
   engine: EngineKind | null;
-  created: Text[];
+  created: ChildNode[];
   originalChildren: ChildNode[];
   partText: string[];
   partFinal: boolean[];
@@ -389,6 +392,7 @@ function readPageSelection(doc: Document, isOwnUi: (node: Node) => boolean): Pag
 
 export interface PageSessionOptions {
   engine: PageEngine;
+  loadCurrencyRates?: () => Promise<ExchangeRates>;
   labels: OverlayLabels;
   preferences: SessionPreferences;
   scheduleFrame?: (callback: (time?: number) => void) => void;
@@ -432,6 +436,7 @@ export function preferencesFor(
     targetExplicit: true,
     form: settings.form,
     display: rule.display ?? settings.display,
+    currencyMode: settings.currencyMode,
     popupSize: settings.translationPopupSize,
     popupWidth: settings.translationPopupWidth,
     plainTextLineBreaks: settings.plainTextLineBreaks,
@@ -452,6 +457,9 @@ export class PageSession {
   private readonly overlay: PageOverlay;
   private readonly scheduleFrame: (callback: (time?: number) => void) => void;
   private readonly debounceMs: number;
+  private readonly loadCurrencyRates: PageSessionOptions['loadCurrencyRates'];
+  private currencyRates: ExchangeRates = {};
+  private currencyRefreshAfter = 0;
   private readonly onSitePatch: PageSessionOptions['onSitePatch'];
   private readonly onGrantSite: PageSessionOptions['onGrantSite'];
   private readonly onPopupWidth: PageSessionOptions['onPopupWidth'];
@@ -508,7 +516,7 @@ export class PageSession {
   private readonly visibilities = new Map<Document, IntersectionObserver>();
   private readonly pointerRoots = new Set<EventTarget>();
   private readonly frameLoads = new Map<HTMLIFrameElement, () => void>();
-  private readonly expected = new WeakMap<Text, string>();
+  private readonly expected = new WeakMap<Node, string>();
   /**
    * Blocks the last scan found but could not turn into a translation job. Only a block
    * that owns prose of its own counts: a layout container whose text lives in nested
@@ -593,6 +601,7 @@ export class PageSession {
     this.prefs = options.preferences;
     this.debounceMs = options.debounceMs ?? 120;
     this.onSitePatch = options.onSitePatch;
+    this.loadCurrencyRates = options.loadCurrencyRates;
     this.onGrantSite = options.onGrantSite;
     this.onPopupWidth = options.onPopupWidth;
     this.selectionKey = options.selectionKey;
@@ -798,8 +807,15 @@ export class PageSession {
     ) {
       this.bindVisibility();
     }
-    if (next.display !== previous.display) this.repaintAll();
-    else if (next.reveal !== previous.reveal) this.revealer.flush();
+    if (next.currencyMode !== previous.currencyMode && this.active) {
+      if (previous.currencyMode === 'off' && Number.isFinite(this.currencyRefreshAfter)) {
+        this.currencyRefreshAfter = 0;
+      }
+      this.refreshCurrencyRates();
+    }
+    if (next.display !== previous.display || next.currencyMode !== previous.currencyMode) {
+      this.repaintAll();
+    } else if (next.reveal !== previous.reveal) this.revealer.flush();
     if (
       (next.popupSize ?? TRANSLATION_POPUP_SIZE_DEFAULT) !==
       (previous.popupSize ?? TRANSLATION_POPUP_SIZE_DEFAULT)
@@ -907,6 +923,7 @@ export class PageSession {
   async translate(): Promise<void> {
     if (this.disposed || this.active) return;
     this.active = true;
+    this.refreshCurrencyRates();
     if (this.prefs.reveal === 'smooth') this.revealer.prime();
     this.serverFault = false;
     this.folderPermissionFault = false;
@@ -2882,6 +2899,7 @@ export class PageSession {
         applyTranslation(model, text, item.created);
         model.block.removeAttribute('data-sakutto-pending');
       }
+      if (!partial && item.role === 'page') this.paintPageCurrency(item, model, bilingual);
       this.remember(model, item.created);
     });
     if (partial) {
@@ -2892,6 +2910,40 @@ export class PageSession {
       this.recentlyWritten.add(item);
       this.shown.set(model.block, shownAs(text, bilingual));
     }
+  }
+
+  private refreshCurrencyRates(): void {
+    const mode = this.prefs.currencyMode;
+    if (!mode || mode === 'off' || !this.loadCurrencyRates) return;
+    if (Date.now() < this.currencyRefreshAfter) return;
+
+    this.currencyRefreshAfter = Infinity;
+    void this.loadCurrencyRates()
+      .catch(() => ({}))
+      .then((rates) => {
+        const hasRates = Object.keys(rates).length > 0;
+        this.currencyRefreshAfter = Date.now() + (hasRates ? 60 : 5) * 60_000;
+        if (JSON.stringify(rates) === JSON.stringify(this.currencyRates)) return;
+        this.currencyRates = rates;
+        if (this.active && this.prefs.currencyMode !== 'off') this.repaintAll();
+      });
+  }
+
+  private paintPageCurrency(item: Live, model: SegmentModel, bilingual: boolean): void {
+    const mode = this.prefs.currencyMode;
+    if (!mode || mode === 'off' || Object.keys(this.currencyRates).length === 0) return;
+    const original = sourceAmounts(item.plain);
+    if (original.length === 0) return;
+    const rendered = bilingual
+      ? [...(model.block.querySelector(':scope > ' + LINE_TAG)?.childNodes ?? [])]
+      : [...allSlots(model).map((slot) => slot.node), ...item.created];
+    paintCurrency(
+      rendered.filter((node): node is Text => node.nodeType === 3),
+      original,
+      mode,
+      this.currencyRates,
+      item.created,
+    );
   }
 
   private repaintAll(): void {
@@ -3093,9 +3145,9 @@ export class PageSession {
     }
   }
 
-  private remember(model: SegmentModel, created: readonly Text[]): void {
+  private remember(model: SegmentModel, created: readonly ChildNode[]): void {
     for (const slot of allSlots(model)) this.expected.set(slot.node, slot.node.nodeValue ?? '');
-    for (const node of created) this.expected.set(node, node.nodeValue ?? '');
+    for (const node of created) this.expected.set(node, node.textContent ?? '');
   }
 
   /**
@@ -3388,6 +3440,10 @@ export class PageSession {
   }
 
   private showHover(event: Event): void {
+    if (event.target instanceof Element && event.target.closest('[data-sakutto-currency]')) {
+      this.overlay.hideOriginal();
+      return;
+    }
     const block = blockFromEvent(event);
     if (!block) return;
     const item = this.liveByBlock.get(block);
@@ -3473,7 +3529,7 @@ export class PageSession {
   }
 
   private isOwnNode(node: Node): boolean {
-    if (node instanceof Text && this.expected.has(node)) return true;
+    if (this.expected.has(node)) return true;
     const element = node instanceof Element ? node : node.parentElement;
     if (!element) return false;
     if (element.id === PAGE_STYLE_ELEMENT_ID) return true;
@@ -3702,7 +3758,7 @@ export class PageSession {
           slot.node.isConnected && this.expected.get(slot.node) === (slot.node.nodeValue ?? ''),
       ) &&
       item.created.every(
-        (node) => node.isConnected && this.expected.get(node) === (node.nodeValue ?? ''),
+        (node) => node.isConnected && this.expected.get(node) === (node.textContent ?? ''),
       );
     if (intact) return false;
     const rebuilt = buildSegment(block);

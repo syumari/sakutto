@@ -74,6 +74,7 @@ import {
   type ShortcutSnapshot,
 } from '@/shared/messages';
 import { modelRemovalOutcome, modelRemovalStopsTranslation } from '@/shared/model-progress';
+import { EXCHANGE_RATE_REQUEST, type ExchangeRates } from '@/shared/currency';
 import { loadSettings, saveSettings, subscribeSettings } from '@/shared/storage';
 import type { Settings, VideoCaptionPosition } from '@/shared/settings';
 import { typedReadiness, type TypedReadiness } from '@/shared/typed-translation';
@@ -577,6 +578,8 @@ export function contentMain(): void {
     shortcutsEnabled = settings.shortcutsEnabled;
     const session = new PageSession(document, {
       engine,
+      loadCurrencyRates: () =>
+        browser.runtime.sendMessage(EXCHANGE_RATE_REQUEST) as Promise<ExchangeRates>,
       labels: overlayLabels(),
       folderGrantUiActive: folderNeedsUserAction,
       onFolderEnable: openFolderEnableWindow,

@@ -45,6 +45,8 @@ Settings can switch PLaMo requests from the built-in on-device engine to an expe
 
 ## The download, and who can see it
 
+When Japanese yen conversion is enabled, the extension requests a fixed list of reference exchange rates from `api.frankfurter.dev` and caches the response on your device. This request includes no page URL, page text, or prices. The extension requests access to this host when you enable the feature.
+
 The extension's own network requests for the built-in engines are the PLaMo and PP-OCRv6 model downloads from Hugging Face. Hugging Face, and the network that serves the file, can see your IP address and that a model file was requested. They do not receive the page text, your selections, your glossary, or your translations.
 
 Opening a PDF makes one request to the site the PDF tab is already on, asking for the same address the tab is showing, with the cookies that tab already has. That site already served you that file, so it learns nothing new from the request; the extension adds no parameters and sends no body. The file is never passed on to the developer or to any other server.

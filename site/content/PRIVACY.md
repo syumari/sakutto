@@ -45,6 +45,8 @@ Settings can switch PLaMo requests from the built-in on-device engine to an expe
 
 ## The download, and who can see it
 
+When Japanese yen conversion is enabled, the extension requests a fixed list of reference exchange rates from `api.frankfurter.dev` and caches the response on your device. This request includes no page URL, page text, or prices. The extension requests access to this host when you enable the feature.
+
 The extension's own network requests for the built-in engines are the PLaMo and PP-OCRv6 model downloads from Hugging Face. Hugging Face, and the network that serves the file, can see your IP address and that a model file was requested. They do not receive the page text, your selections, your glossary, or your translations.
 
 Opening a PDF makes one request to the site the PDF tab is already on, asking for the same address the tab is showing, with the cookies that tab already has. That site already served you that file, so it learns nothing new from the request; the extension adds no parameters and sends no body. The file is never passed on to the developer or to any other server.
@@ -129,6 +131,8 @@ Firefox ではそれらの Chrome の機能は使いません。PLaMo が対応�
 設定で、PLaMo のリクエストを内蔵エンジンから、自分で起動した実験的な OpenAI 互換のローカルサーバー（mlx_lm.server など）へ切り替えられます。この経路の翻訳精度は保証しません。そのサーバーを運営するのは開発者ではありません。文字は入力した URL にだけ送ります。既定はこの端末（`127.0.0.1` / `localhost`）です。この端末ではない URL は、本文が端末の外へ出る旨の警告を確認するまで送りません。
 
 ## ダウンロードと、それを見られる範囲
+
+日本円換算を有効にすると、拡張機能は `api.frankfurter.dev` に所定の通貨一覧の参考レートを要求し、取得したレートを端末内にキャッシュします。このリクエストにページの URL、本文、金額は含まれません。有効化時にこのホストへのアクセス権限を求めます。
 
 内蔵エンジンについての、この拡張機能自身が行う通信は、Hugging Face からの PLaMo と PP-OCRv6 のモデルの取得です。Hugging Face と、ファイルを配信するネットワークには、IP アドレスと、モデルのファイルが要求されたことが伝わります。ページの本文、選択範囲、用語集、訳文は伝わりません。
 

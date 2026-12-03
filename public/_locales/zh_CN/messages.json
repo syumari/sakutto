@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "常体 (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "将价格换算为日元"
+  },
+  "currencyModeOff": {
+    "message": "关闭"
+  },
+  "currencyModeReplace": {
+    "message": "替换为日元"
+  },
+  "currencyModeAppend": {
+    "message": "同时显示两种金额"
+  },
+  "currencyModeHelp": {
+    "message": "启用后从 Frankfurter 获取参考汇率。网页地址、正文和价格均保留在设备上。"
+  },
+  "currencyEstimate": {
+    "message": "约 $AMOUNT$ 日元",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$（$ESTIMATE$）",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "原价 $ORIGINAL$ · 1 $CODE$ = $RATE$ 日元 · 基准日期 $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "阅读风格"
   },

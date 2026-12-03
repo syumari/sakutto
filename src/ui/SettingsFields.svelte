@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { EXCHANGE_RATE_ORIGIN, normalizeCurrencyMode } from '@/shared/currency';
   import { t, tForBrowser } from '@/shared/i18n';
   import {
     JA_EASY_TARGET,
@@ -74,6 +75,22 @@
   function updateDisplay(event: Event) {
     const select = event.currentTarget as HTMLSelectElement;
     onChange({ display: select.value === 'bilingual' ? 'bilingual' : 'replace' });
+  }
+
+  async function updateCurrencyMode(event: Event) {
+    const select = event.currentTarget as HTMLSelectElement;
+    const currencyMode = normalizeCurrencyMode(select.value);
+    if (currencyMode !== 'off') {
+      const granted = await browser.permissions
+        .request({ origins: [EXCHANGE_RATE_ORIGIN] })
+        .catch(() => false);
+      if (!granted) {
+        select.value = settings.currencyMode;
+        onPermissionDenied?.();
+        return;
+      }
+    }
+    onChange({ currencyMode });
   }
 
   function updateVideoCaptionSize(event: Event) {
@@ -262,6 +279,20 @@
       <option value="bilingual">{t('displayBilingual')}</option>
     </select>
   </label>
+
+  <label class="field">
+    <span>{t('currencyModeLabel')}</span>
+    <select
+      value={settings.currencyMode}
+      onchange={updateCurrencyMode}
+      aria-describedby="currency-mode-help"
+    >
+      <option value="off">{t('currencyModeOff')}</option>
+      <option value="replace">{t('currencyModeReplace')}</option>
+      <option value="append">{t('currencyModeAppend')}</option>
+    </select>
+  </label>
+  <p id="currency-mode-help" class="muted help">{t('currencyModeHelp')}</p>
 
   <label class="field">
     <span>{t('paceLabel')}</span>

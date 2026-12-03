@@ -1,5 +1,6 @@
 import { defineConfig } from 'wxt';
 import { reproducibleEntryStylesheets } from './scripts/reproducible-entry-stylesheets.ts';
+import { EXCHANGE_RATE_ORIGIN } from './src/shared/currency';
 import {
   CHROME_PERMISSIONS,
   FIREFOX_PERMISSIONS,
@@ -19,6 +20,7 @@ const fixtureHostPermissions =
         // Mail hosts are runtime optional in the release build. The e2e fixture build grants
         // them at install so the banner specs can open mail pages without a native prompt.
         ...MAIL_HOST_PATTERNS,
+        ...(process.env.SAKUTTO_FAKE_ENGINE === '1' ? [EXCHANGE_RATE_ORIGIN] : []),
       ]
     : [];
 

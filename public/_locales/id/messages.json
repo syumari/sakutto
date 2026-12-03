@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Biasa (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Konversi harga ke yen Jepang"
+  },
+  "currencyModeOff": {
+    "message": "Nonaktif"
+  },
+  "currencyModeReplace": {
+    "message": "Ganti harga asli"
+  },
+  "currencyModeAppend": {
+    "message": "Tampilkan kedua jumlah"
+  },
+  "currencyModeHelp": {
+    "message": "Saat aktif, Sakutto mengambil kurs acuan dari Frankfurter. URL, teks, dan harga halaman tetap di perangkat."
+  },
+  "currencyEstimate": {
+    "message": "Sekitar ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Harga asli $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Tanggal acuan $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Gaya baca"
   },

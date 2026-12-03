@@ -101,6 +101,8 @@ import {
   isWebGpuDebugProfile,
   type WebGpuDebugProfile,
 } from '@/shared/gpu-diagnostic';
+import { getExchangeRates } from '@/background/exchange-rates';
+import { EXCHANGE_RATE_REQUEST } from '@/shared/currency';
 import { ensureSettings, subscribeSettings } from '@/shared/storage';
 import {
   CONTENT_LIVENESS_GENERATION_MESSAGE,
@@ -374,6 +376,11 @@ export default defineBackground(() => {
 
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (sender.id !== browser.runtime.id) return false;
+
+    if (message === EXCHANGE_RATE_REQUEST) {
+      void getExchangeRates().then(sendResponse, () => sendResponse({}));
+      return true;
+    }
 
     if (isCaptionPlayerResponseRequest(message)) {
       const tabId = sender.tab?.id;

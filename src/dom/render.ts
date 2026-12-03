@@ -30,7 +30,11 @@ interface Frame {
   script?: ScriptPosition;
 }
 
-export function applyTranslation(model: SegmentModel, translation: string, created: Text[]): void {
+export function applyTranslation(
+  model: SegmentModel,
+  translation: string,
+  created: ChildNode[],
+): void {
   discardCreated(created);
   const parts = parsePlaceholders(translation, placeholderIds(model));
   const root = rootFrame(model);
@@ -47,7 +51,7 @@ function rootFrame(model: SegmentModel): Frame {
   return { element: model.block, gaps: model.gaps, children: model.children };
 }
 
-export function restoreSegment(model: SegmentModel, created: Text[]): void {
+export function restoreSegment(model: SegmentModel, created: ChildNode[]): void {
   restoreStructure(model, created);
   removeTranslationUi(model.block);
   model.block.removeAttribute('data-sakutto-pending');
@@ -63,7 +67,7 @@ export function restoreSegment(model: SegmentModel, created: Text[]): void {
   }
 }
 
-export function restoreStructure(model: SegmentModel, created: Text[]): void {
+export function restoreStructure(model: SegmentModel, created: ChildNode[]): void {
   discardCreated(created);
   removeTranslationUi(model.block);
   restoreChildOrder(ordered(model));
@@ -72,7 +76,8 @@ export function restoreStructure(model: SegmentModel, created: Text[]): void {
   }
 }
 
-export function paintPlain(model: SegmentModel, translation: string, created: Text[]): void {
+export function paintPlain(model: SegmentModel, translation: string, created: ChildNode[]): void {
+  if (created.some((node) => node.nodeType === 1)) discardCreated(created);
   writeFlat(model, visibleTranslation(translation), created);
 }
 
@@ -83,7 +88,7 @@ export function paintPlain(model: SegmentModel, translation: string, created: Te
 export function showBilingual(
   model: SegmentModel,
   translation: string,
-  created: Text[],
+  created: ChildNode[],
   lineAligned = false,
 ): void {
   restoreStructure(model, created);
@@ -102,7 +107,7 @@ export function removeTranslationUi(block: Element): void {
   removeLine(block);
 }
 
-function discardCreated(created: Text[]): void {
+function discardCreated(created: ChildNode[]): void {
   for (const node of created) node.remove();
   created.length = 0;
 }
@@ -130,7 +135,11 @@ function restoreChildOrder(frame: OrderedFrame): void {
   }
 }
 
-function applyFrame(frame: Frame, parts: readonly PlaceholderPart[], created: Text[]): boolean {
+function applyFrame(
+  frame: Frame,
+  parts: readonly PlaceholderPart[],
+  created: ChildNode[],
+): boolean {
   const gapTexts: string[] = [];
   const tags: { id: string; children: PlaceholderPart[] }[] = [];
   let buffer = '';
@@ -170,7 +179,7 @@ function applyFrame(frame: Frame, parts: readonly PlaceholderPart[], created: Te
   return true;
 }
 
-function writeGapsInPlace(frame: Frame, gapTexts: readonly string[], created: Text[]): void {
+function writeGapsInPlace(frame: Frame, gapTexts: readonly string[], created: ChildNode[]): void {
   for (let index = 0; index < frame.gaps.length; index += 1) {
     const slots = frame.gaps[index] ?? [];
     const value = gapTexts[index] ?? '';
@@ -713,7 +722,7 @@ function reorder(
   tags: readonly { id: string }[],
   gapTexts: readonly string[],
   byId: ReadonlyMap<string, InlineFrame>,
-  created: Text[],
+  created: ChildNode[],
 ): void {
   const pool = frame.gaps.flat();
   let cursor = 0;
@@ -769,7 +778,7 @@ function isTranslationChrome(node: Node): boolean {
   );
 }
 
-function writeFlat(model: SegmentModel, value: string, created: Text[]): void {
+function writeFlat(model: SegmentModel, value: string, created: ChildNode[]): void {
   const scripts = scriptFrames(model.children);
   if (scripts.length > 0) {
     writeFlatWithScripts(model, value, created, scripts);
@@ -992,7 +1001,7 @@ function contextBoundary(element: Element, value: string, cursor: number): numbe
 function writeFlatWithScripts(
   model: SegmentModel,
   value: string,
-  created: Text[],
+  created: ChildNode[],
   scripts: readonly InlineFrame[],
 ): void {
   discardCreated(created);

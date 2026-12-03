@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "常體 (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "將價格換算成日圓"
+  },
+  "currencyModeOff": {
+    "message": "關閉"
+  },
+  "currencyModeReplace": {
+    "message": "以日圓取代原價"
+  },
+  "currencyModeAppend": {
+    "message": "同時顯示兩種金額"
+  },
+  "currencyModeHelp": {
+    "message": "啟用後會向 Frankfurter 取得參考匯率。網頁網址、內文和價格均留在裝置上。"
+  },
+  "currencyEstimate": {
+    "message": "約 $AMOUNT$ 日圓",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$（$ESTIMATE$）",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "原價 $ORIGINAL$ · 1 $CODE$ = $RATE$ 日圓 · 基準日期 $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "閱讀風格"
   },

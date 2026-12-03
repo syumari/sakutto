@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Schlicht (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Preise in japanische Yen umrechnen"
+  },
+  "currencyModeOff": {
+    "message": "Aus"
+  },
+  "currencyModeReplace": {
+    "message": "Originalpreis ersetzen"
+  },
+  "currencyModeAppend": {
+    "message": "Beide Beträge anzeigen"
+  },
+  "currencyModeHelp": {
+    "message": "Wenn diese Option aktiv ist, ruft Sakutto Referenzkurse von Frankfurter ab. Seitenadresse, Text und Preise bleiben auf Ihrem Gerät."
+  },
+  "currencyEstimate": {
+    "message": "Ca. ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Originalpreis $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Stichtag $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Lesestil"
   },

@@ -163,7 +163,7 @@ describe('network surface', () => {
    * own storage. Its own test below pins that shape — no upload, no third-party host, nothing
    * sent anywhere but that one origin.
    */
-  it('keeps every network sink in the model download and the PDF reader', () => {
+  it('keeps network sinks in the explicitly reviewed modules', () => {
     const reaching = files.filter(
       (file) =>
         /\bfetch\w*\s*\(/u.test(file.code) ||
@@ -171,6 +171,7 @@ describe('network surface', () => {
     );
 
     expect(reaching.map((file) => file.path).sort()).toEqual([
+      'src/background/exchange-rates.ts',
       'src/background/pdf-detect.ts',
       'src/background/pdf-store.ts',
       'src/captions/timedtext.ts',
@@ -179,6 +180,23 @@ describe('network surface', () => {
       // Only to read the packaged export font, through `browser.runtime.getURL`.
       'src/entrypoints/reader/App.svelte',
     ]);
+  });
+
+  it('downloads a fixed exchange rate table only after opt-in and host permission', () => {
+    const rates = files.find((file) => file.path === 'src/background/exchange-rates.ts');
+    if (!rates) throw new Error('exchange-rates.ts was not found');
+    expect(rates.code).toMatch(
+      /const ENDPOINT\s*=\s*'https:\/\/api\.frankfurter\.dev\/v2\/rates\?base=JPY&quotes='\s*\+\s*CURRENCIES\.join\(','\)/u,
+    );
+    expect(rates.code).toContain("currencyMode === 'off') return {}");
+    expect(rates.code).toContain('permissions.contains({ origins: [EXCHANGE_RATE_ORIGIN] })');
+    const calls = [...rates.code.matchAll(/\bfetch\(([^;]*?)\);/gu)].map((match) => match[1] ?? '');
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toContain('ENDPOINT, {');
+    expect(calls[0]).toContain("credentials: 'omit'");
+    expect(calls[0]).toContain("redirect: 'error'");
+    expect(calls[0]).toContain("referrerPolicy: 'no-referrer'");
+    expect(calls[0]).not.toMatch(/\b(?:body|method|headers|referrer)\s*:/u);
   });
 
   /**

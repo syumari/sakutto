@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "Semplice (だ・である)"
   },
+  "currencyModeLabel": {
+    "message": "Converti i prezzi in yen giapponesi"
+  },
+  "currencyModeOff": {
+    "message": "Disattivato"
+  },
+  "currencyModeReplace": {
+    "message": "Sostituisci il prezzo originale"
+  },
+  "currencyModeAppend": {
+    "message": "Mostra entrambi gli importi"
+  },
+  "currencyModeHelp": {
+    "message": "Se attiva, l’opzione recupera i tassi di riferimento da Frankfurter. Indirizzo, testo e prezzi della pagina restano sul dispositivo."
+  },
+  "currencyEstimate": {
+    "message": "Circa ¥$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$ ($ESTIMATE$)",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "Prezzo originale $ORIGINAL$ · 1 $CODE$ = $RATE$ JPY · Data di riferimento $DATE$ · Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "Stile di lettura"
   },

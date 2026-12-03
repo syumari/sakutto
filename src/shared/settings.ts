@@ -14,6 +14,7 @@ import {
 } from '@/engine/local-server/url';
 import type { EngineSource } from './engine-status';
 import { normalizeCaptionCustomHosts } from '@/captions/custom-hosts';
+import { normalizeCurrencyMode, type CurrencyMode } from './currency';
 import { normalizeGlossary } from './glossary';
 import {
   DEFAULT_TARGET_LANGUAGE,
@@ -281,6 +282,7 @@ export interface Settings {
   targetLanguage: TargetLanguage;
   form: Formality;
   display: DisplayMode;
+  currencyMode: CurrencyMode;
   /** Percent text size for hover, selection, status, and compose translation popups. */
   translationPopupSize: number;
   /** Chosen selection-popup width in em at 100% scale; `0` means automatic width. */
@@ -383,6 +385,7 @@ export type SettingsPatch = Partial<
     | 'targetLanguage'
     | 'form'
     | 'display'
+    | 'currencyMode'
     | 'translationPopupSize'
     | 'translationPopupWidth'
     | 'imagePopupWidth'
@@ -428,6 +431,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   targetLanguage: DEFAULT_TARGET_LANGUAGE,
   form: 'polite',
   display: 'replace',
+  currencyMode: 'off',
   translationPopupSize: TRANSLATION_POPUP_SIZE_DEFAULT,
   translationPopupWidth: TRANSLATION_POPUP_WIDTH_AUTO,
   imagePopupWidth: TRANSLATION_POPUP_WIDTH_AUTO,
@@ -499,6 +503,7 @@ export function normalizeSettings(value: unknown, uiLanguage: string): Settings 
       : defaults.targetLanguage,
     form: value.form === 'plain' ? 'plain' : 'polite',
     display: value.display === 'bilingual' ? 'bilingual' : 'replace',
+    currencyMode: normalizeCurrencyMode(value.currencyMode),
     translationPopupSize: normalizeTranslationPopupSize(value.translationPopupSize),
     translationPopupWidth: normalizeTranslationPopupWidth(value.translationPopupWidth),
     imagePopupWidth: normalizeTranslationPopupWidth(value.imagePopupWidth),

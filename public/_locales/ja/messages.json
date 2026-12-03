@@ -26,6 +26,57 @@
   "formalityPlain": {
     "message": "だ・である"
   },
+  "currencyModeLabel": {
+    "message": "価格の日本円換算"
+  },
+  "currencyModeOff": {
+    "message": "変換しない"
+  },
+  "currencyModeReplace": {
+    "message": "日本円に置き換える"
+  },
+  "currencyModeAppend": {
+    "message": "元の金額に日本円を併記する"
+  },
+  "currencyModeHelp": {
+    "message": "有効にするとFrankfurterから参考レートを取得する。ページのURL、本文、金額は端末内で処理する。"
+  },
+  "currencyEstimate": {
+    "message": "約$AMOUNT$円",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "currencyAppendAmount": {
+    "message": "$ORIGINAL$（日本円で$ESTIMATE$）",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "estimate": {
+        "content": "$2"
+      }
+    }
+  },
+  "currencyRateDetails": {
+    "message": "元の金額 $ORIGINAL$ ／ 1 $CODE$ = $RATE$円 ／ 基準日 $DATE$ ／ Frankfurter",
+    "placeholders": {
+      "original": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      },
+      "rate": {
+        "content": "$3"
+      },
+      "date": {
+        "content": "$4"
+      }
+    }
+  },
   "displayLabel": {
     "message": "表示"
   },

@@ -35,6 +35,7 @@ function stored(overrides: Partial<Settings> = {}): Settings {
     targetLanguage: 'en',
     form: 'polite',
     display: 'replace',
+    currencyMode: 'off',
     translationPopupSize: 100,
     translationPopupWidth: 0,
     imagePopupWidth: 0,
